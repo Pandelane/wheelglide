@@ -1,60 +1,62 @@
 # WheelGlide
 
-WheelGlide делает прокрутку колёсиком мыши плавной, как при жесте двумя пальцами на тачпаде. Чем быстрее вы крутите колесо, тем сильнее разгоняется прокрутка. Когда вы перестаёте его крутить, движение постепенно затухает.
+WheelGlide gives your mouse wheel the smooth feel of a two-finger touchpad gesture. Scrolling speeds up as you turn the wheel faster and gradually slows down when you stop.
 
-Нужна Windows 11 с поддержкой виртуального тачпада. Для работы достаточно обычной мыши и встроенных возможностей Windows. [Как Windows обрабатывает такие жесты](https://learn.microsoft.com/en-us/windows/win32/input-precisiontouchpad/precision-touchpad-guide#injecting-touchpad-input)
+You need Windows 11 with support for virtual touchpad input. A standard mouse works with the built-in Windows touchpad support. [How Windows handles virtual touchpad input](https://learn.microsoft.com/en-us/windows/win32/input-precisiontouchpad/precision-touchpad-guide#injecting-touchpad-input)
 
-## Быстрый старт
+## Quick start
 
-1. Откройте `wheelglide.exe` двойным щелчком. Если у вас только исходники, сначала [соберите программу](#сборка-из-исходников).
-2. Когда откроется окно настроек, попробуйте прокрутить длинную страницу в браузере. Сглаживание включается сразу.
+1. Double-click `wheelglide.exe`. If you only have the source code, [build WheelGlide](#build-from-source) first.
+2. Once the settings window opens, try scrolling through a long page in your browser. Smooth scrolling is active as soon as WheelGlide starts.
 
-Крестик скрывает окно в трей (область значков рядом с часами). Пока WheelGlide в трее, плавная прокрутка работает. Щёлкните по значку мыши, чтобы открыть настройки. Если значок скрыт, ищите его под стрелкой **˄** рядом с часами. Чтобы завершить работу, щёлкните по значку правой кнопкой и выберите **Выход**.
+The settings window and tray menu use Russian labels. The original labels are shown in parentheses below.
 
-## Как настроить прокрутку
+Closing the settings window sends WheelGlide to the system tray, where it keeps smoothing your scrolling. Click the mouse icon to reopen Settings. If the icon is hidden, look under the up arrow **˄** next to the clock. To quit, right-click the icon and choose **Exit** (**Выход**).
 
-- **Ход за щелчок** определяет, насколько далеко прокрутится страница за один щелчок колеса. По умолчанию один щелчок соответствует движению на **7 мм** по виртуальному тачпаду. Если страница пролистывается слишком далеко, уменьшите это значение.
-- **Затухание** определяет, как быстро прокрутка останавливается после последнего щелчка. По умолчанию **320 мс**. Увеличьте его, если хочется больше инерции.
-- **Обратное направление** меняет направление прокрутки.
+## Adjust scrolling
 
-Нажмите **Сохранить**, чтобы применить изменения.
+- **Distance per notch** (**Ход за щелчок**) controls how far you scroll with each notch of the wheel. By default, one notch corresponds to **7 mm** of movement on the virtual touchpad. Lower the value if pages scroll too far.
+- **Glide duration** (**Затухание**) controls how quickly scrolling comes to a stop after the last notch. The default is **320 ms**. Raise it for more inertia.
+- **Reverse direction** (**Обратное направление**) flips the scroll direction.
 
-### Как отключить сглаживание в отдельном приложении
+Click **Save** (**Сохранить**) to apply your changes.
 
-1. Выберите программу в списке **Запущенные приложения** и нажмите **Добавить**. Если программа открыта, но её нет в списке, нажмите **Обновить список**. Для закрытой программы можно указать файл через **Выбрать .exe…**.
-2. Проверьте, что программа появилась в списке **Приложения без плавной прокрутки**, и нажмите **Сохранить**.
+### Turn off smooth scrolling for an app
 
-Чтобы вернуть сглаживание, выделите программу в списке исключений, нажмите **Удалить**, затем **Сохранить**. Исключение действует для всех окон программы с таким именем `.exe`.
+1. Select the app under **Running apps** (**Запущенные приложения**) and click **Add** (**Добавить**). If the app is open and missing from the list, click **Refresh list** (**Обновить список**). If the app is closed, click **Choose .exe…** (**Выбрать .exe…**) and select its executable.
+2. Make sure the app appears under **Apps without smooth scrolling** (**Приложения без плавной прокрутки**) and click **Save**.
 
-### Как включить автозапуск
+To restore smooth scrolling, select the app in the exclusion list, click **Remove** (**Удалить**), and then click **Save**. The exclusion applies to every window from a process with the same `.exe` filename.
 
-Отметьте **Запускать вместе с Windows** и нажмите **Сохранить**. При следующем входе в вашу учётную запись WheelGlide запустится в трее. Чтобы отключить автозапуск, снимите галочку и снова сохраните настройки.
+### Start WheelGlide with Windows
 
-Если Windows отключила автозапуск, найдите WheelGlide в разделе **Параметры → Приложения → Автозагрузка** и включите его там. Если вы переместили `.exe` в другую папку, откройте его оттуда и снова сохраните настройки с включённой галочкой. [Справка Windows по автозагрузке](https://support.microsoft.com/en-us/windows/experience/startup-boot/configure-startup-applications-in-windows)
+Check **Start with Windows** (**Запускать вместе с Windows**) and click **Save**. The next time you sign in, WheelGlide starts in the system tray. To turn off automatic startup, clear the checkbox and save again.
 
-## Если прокрутка ощущается по-разному
+If Windows has disabled automatic startup for WheelGlide, turn it back on under **Settings → Apps → Startup**. If you move the `.exe` to another folder, open it from the new location and save again with the checkbox selected. [Windows startup settings](https://support.microsoft.com/en-us/windows/experience/startup-boot/configure-startup-applications-in-windows)
 
-Плавность зависит от того, как конкретное приложение обрабатывает жесты тачпада. WheelGlide сглаживает целые щелчки вертикального колеса. Горизонтальная прокрутка, мелкие шаги высокоточных колёс и прокрутка с зажатыми **Ctrl**, **Shift** или **Alt** передаются приложению напрямую.
+## Why scrolling can feel different across apps
 
-## Сборка из исходников
+How smooth scrolling feels depends on how each app handles touchpad gestures. WheelGlide smooths full notches of the vertical mouse wheel. Horizontal scrolling, partial steps from high-resolution wheels, and scrolling while holding **Ctrl**, **Shift**, or **Alt** go directly to the app.
 
-Для сборки на Windows нужны Rust и инструменты сборки MSVC с Windows SDK. [Установка инструментов для Rust на Windows](https://rust-lang.github.io/rustup/installation/windows-msvc.html)
+## Build from source
 
-Откройте PowerShell в папке проекта и выполните команду сборки.
+To build on Windows, you need Rust and the MSVC build tools with the Windows SDK. [Rust setup on Windows](https://rust-lang.github.io/rustup/installation/windows-msvc.html)
+
+Open PowerShell in the project folder and run the build command.
 
 ```powershell
 cargo build --release --locked
 ```
 
-Готовый файл появится по пути `target\release\wheelglide.exe`. Откройте его через Проводник.
+Open the resulting `target\release\wheelglide.exe` in File Explorer.
 
-### Диагностика и тесты
+### Diagnostics and tests
 
-- `--check` проверяет, может ли WheelGlide создать виртуальный тачпад. `--help` выводит справку. Из папки проекта проверку можно запустить командой `.\target\release\wheelglide.exe --check | Out-Host`.
-- `--step-mm`, `--glide-ms` и `--invert` задают параметры для текущего запуска. `--tray` запускает программу в трее.
-- Настройки прокрутки и исключения хранятся в `%APPDATA%\WheelGlide\settings.ini`.
+- `--check` checks whether WheelGlide can create a virtual touchpad. From the project folder, run `.\target\release\wheelglide.exe --check | Out-Host`. Use `--help` to see the available options.
+- `--step-mm`, `--glide-ms`, and `--invert` set options for the current run. `--tray` starts WheelGlide in the system tray.
+- WheelGlide stores scroll settings and app exclusions in `%APPDATA%\WheelGlide\settings.ini`.
 
-Проверка жеста в тестовом окне требует интерактивного сеанса Windows с включённой прокруткой окон при наведении. Оставьте курсор неподвижным до конца теста.
+The gesture test opens a window and needs an interactive Windows session with scrolling inactive windows on hover enabled. Keep the cursor still until the test finishes.
 
 ```powershell
 cargo test --locked
