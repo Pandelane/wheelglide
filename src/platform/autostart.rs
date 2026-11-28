@@ -139,7 +139,7 @@ fn startup_command(executable: &OsStr) -> io::Result<Vec<u16>> {
     let wide: Vec<u16> = command.encode_wide().chain([0]).collect();
     if wide.len() > MAX_COMMAND_LEN + 1 {
         return Err(io::Error::other(
-            "Путь к WheelGlide слишком длинный для автозапуска Windows.",
+            "The path to WheelGlide is too long for Windows startup.",
         ));
     }
     Ok(wide)

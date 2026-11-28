@@ -9,28 +9,26 @@ You need Windows 11 with support for virtual touchpad input. A standard mouse wo
 1. Double-click `wheelglide.exe`. If you only have the source code, [build WheelGlide](#build-from-source) first.
 2. Once the settings window opens, try scrolling through a long page in your browser. Smooth scrolling is active as soon as WheelGlide starts.
 
-The settings window and tray menu use Russian labels. The original labels are shown in parentheses below.
-
-Closing the settings window sends WheelGlide to the system tray, where it keeps smoothing your scrolling. Click the mouse icon to reopen Settings. If the icon is hidden, look under the up arrow **˄** next to the clock. To quit, right-click the icon and choose **Exit** (**Выход**).
+Closing the settings window sends WheelGlide to the system tray, where it keeps smoothing your scrolling. Click the mouse icon to reopen Settings. If the icon is hidden, look under the up arrow **˄** next to the clock. To quit, right-click the icon and choose **Exit**.
 
 ## Adjust scrolling
 
-- **Distance per notch** (**Ход за щелчок**) controls how far you scroll with each notch of the wheel. By default, one notch corresponds to **7 mm** of movement on the virtual touchpad. Lower the value if pages scroll too far.
-- **Glide duration** (**Затухание**) controls how quickly scrolling comes to a stop after the last notch. The default is **320 ms**. Raise it for more inertia.
-- **Reverse direction** (**Обратное направление**) flips the scroll direction.
+- **Distance per notch** controls how far you scroll with each notch of the wheel. By default, one notch corresponds to **7 mm** of movement on the virtual touchpad. Lower the value if pages scroll too far.
+- **Glide duration** controls how quickly scrolling comes to a stop after the last notch. The default is **320 ms**. Raise it for more inertia.
+- **Reverse direction** flips the scroll direction.
 
-Click **Save** (**Сохранить**) to apply your changes.
+Click **Save** to apply your changes.
 
 ### Turn off smooth scrolling for an app
 
-1. Select the app under **Running apps** (**Запущенные приложения**) and click **Add** (**Добавить**). If the app is open and missing from the list, click **Refresh list** (**Обновить список**). If the app is closed, click **Choose .exe…** (**Выбрать .exe…**) and select its executable.
-2. Make sure the app appears under **Apps without smooth scrolling** (**Приложения без плавной прокрутки**) and click **Save**.
+1. Select the app under **Running apps** and click **Add**. If the app is open and missing from the list, click **Refresh list**. If the app is closed, click **Choose .exe…** and select its executable.
+2. Make sure the app appears under **Apps without smooth scrolling** and click **Save**.
 
-To restore smooth scrolling, select the app in the exclusion list, click **Remove** (**Удалить**), and then click **Save**. The exclusion applies to every window from a process with the same `.exe` filename.
+To restore smooth scrolling, select the app in the exclusion list, click **Remove**, and then click **Save**. The exclusion applies to every window from a process with the same `.exe` filename.
 
 ### Start WheelGlide with Windows
 
-Check **Start with Windows** (**Запускать вместе с Windows**) and click **Save**. The next time you sign in, WheelGlide starts in the system tray. To turn off automatic startup, clear the checkbox and save again.
+Check **Start with Windows** and click **Save**. The next time you sign in, WheelGlide starts in the system tray. To turn off automatic startup, clear the checkbox and save again.
 
 If Windows has disabled automatic startup for WheelGlide, turn it back on under **Settings → Apps → Startup**. If you move the `.exe` to another folder, open it from the new location and save again with the checkbox selected. [Windows startup settings](https://support.microsoft.com/en-us/windows/experience/startup-boot/configure-startup-applications-in-windows)
 

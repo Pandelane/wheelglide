@@ -87,7 +87,9 @@ impl Engine {
             .spawn(move || run_engine(settings, send_ready))?;
         match receive_ready.recv() {
             Ok(hook_id) => Ok(Self { thread, hook_id }),
-            Err(_) => join(thread).and(Err(io::Error::other("перехват колеса не запустился"))),
+            Err(_) => join(thread).and(Err(io::Error::other(
+                "could not start the mouse wheel hook",
+            ))),
         }
     }
 
@@ -122,7 +124,7 @@ fn request_hook_stop(id: u32) -> io::Result<()> {
 fn join(thread: JoinHandle<io::Result<()>>) -> io::Result<()> {
     thread
         .join()
-        .map_err(|_| io::Error::other("поток WheelGlide аварийно завершился"))?
+        .map_err(|_| io::Error::other("the WheelGlide worker thread stopped unexpectedly"))?
 }
 
 fn run_engine(settings: Settings, ready: SyncSender<u32>) -> io::Result<()> {

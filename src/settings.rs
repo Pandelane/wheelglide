@@ -51,7 +51,7 @@ impl Settings {
             let invalid = || {
                 io::Error::new(
                     io::ErrorKind::InvalidData,
-                    format!("строка {} файла настроек", index + 1),
+                    format!("Invalid settings entry on line {}", index + 1),
                 )
             };
             let (key, value) = line.split_once('=').ok_or_else(invalid)?;
@@ -93,7 +93,7 @@ impl Settings {
     pub fn save(&self, path: &Path) -> io::Result<()> {
         let directory = path
             .parent()
-            .ok_or_else(|| io::Error::other("нет каталога настроек"))?;
+            .ok_or_else(|| io::Error::other("The settings path has no parent folder"))?;
         fs::create_dir_all(directory)?;
         let pending = path.with_extension("tmp");
         fs::write(&pending, self.encode())?;
@@ -105,7 +105,7 @@ pub fn config_path() -> io::Result<PathBuf> {
     std::env::var_os("APPDATA")
         .filter(|path| !path.is_empty())
         .map(|base| PathBuf::from(base).join("WheelGlide").join("settings.ini"))
-        .ok_or_else(|| io::Error::other("Windows не указала каталог APPDATA"))
+        .ok_or_else(|| io::Error::other("The Windows APPDATA environment variable is missing"))
 }
 
 pub fn executable_name(path: &str) -> Option<String> {

@@ -90,7 +90,7 @@ pub fn run(
     let view = View::new(window.0, module, dpi, path, settings, load_error, overrides)?;
     let first = view.step;
     if !tray_available {
-        view.set_status("Ожидание области уведомлений Windows.");
+        view.set_status("Waiting for the Windows system tray.");
     }
     TRAY.with(|slot| slot.replace(Some(tray)));
     VIEW.with(|slot| slot.replace(Some(view)));
@@ -238,7 +238,7 @@ unsafe extern "system" fn window_proc(
                     unsafe { ShowWindow(window, SW_HIDE) };
                 }
                 Some(Err(error)) => {
-                    show_error(window, &format!("WheelGlide завершит работу.\n\n{error}"));
+                    show_error(window, &format!("WheelGlide will exit.\n\n{error}"));
                     unsafe { DestroyWindow(window) };
                 }
                 None => {}
@@ -269,7 +269,7 @@ unsafe extern "system" fn window_proc(
                         .as_ref()
                         .is_some_and(|engine| !engine.is_finished())
                 {
-                    view.set_status("Значок в области уведомлений восстановлен.");
+                    view.set_status("Tray icon restored.");
                 }
                 view.check_engine();
                 true
@@ -289,7 +289,7 @@ unsafe extern "system" fn window_proc(
                 if restored.is_err() {
                     unsafe { ShowWindow(window, SW_SHOWNOACTIVATE) };
                     with_view(|view| {
-                        view.set_status("Значок в области уведомлений недоступен.");
+                        view.set_status("The tray icon is unavailable.");
                         true
                     });
                 }
@@ -387,20 +387,20 @@ impl View {
             dpi,
             font: font.handle,
         };
-        layout.label(w!("Ход за щелчок, мм (3–20)"), [24, 27, 265, 20])?;
+        layout.label(w!("Distance per notch, mm (3–20)"), [24, 27, 265, 20])?;
         let step = layout.edit(STEP, settings.step_mm, [313, 24, 145, 25])?;
-        layout.label(w!("Затухание, мс (80–500)"), [24, 65, 265, 20])?;
+        layout.label(w!("Glide duration, ms (80–500)"), [24, 65, 265, 20])?;
         let glide = layout.edit(GLIDE, settings.glide_ms, [313, 62, 145, 25])?;
         let invert = layout.checkbox(
             INVERT,
-            w!("Обратное направление"),
+            w!("Reverse direction"),
             [24, 101, 300, 24],
             settings.invert,
         )?;
         let autostart_registered = autostart::is_registered().ok();
         let autostart = layout.checkbox(
             AUTOSTART,
-            w!("Запускать вместе с Windows"),
+            w!("Start with Windows"),
             [24, 129, 350, 24],
             autostart_registered.unwrap_or_default(),
         )?;
@@ -415,7 +415,7 @@ impl View {
             [24, 155, 434, 20],
         )?;
 
-        layout.label(w!("Приложения без плавной прокрутки"), [24, 178, 420, 22])?;
+        layout.label(w!("Apps without smooth scrolling"), [24, 178, 420, 22])?;
         let excluded_list = layout.control(
             w!("LISTBOX"),
             w!(""),
@@ -423,8 +423,8 @@ impl View {
             WS_BORDER | WS_VSCROLL | WS_TABSTOP | LBS_NOTIFY as u32 | LBS_NOINTEGRALHEIGHT as u32,
             [24, 205, 302, 102],
         )?;
-        layout.button(w!("Удалить"), REMOVE, [340, 205, 118, 30])?;
-        layout.label(w!("Запущенные приложения"), [24, 324, 302, 22])?;
+        layout.button(w!("Remove"), REMOVE, [340, 205, 118, 30])?;
+        layout.label(w!("Running apps"), [24, 324, 302, 22])?;
         let running_list = layout.control(
             w!("COMBOBOX"),
             w!(""),
@@ -432,14 +432,14 @@ impl View {
             WS_VSCROLL | WS_TABSTOP | CBS_DROPDOWNLIST as u32 | CBS_HASSTRINGS as u32,
             [24, 350, 302, 180],
         )?;
-        let add = layout.button(w!("Добавить"), ADD, [340, 348, 118, 30])?;
-        layout.button(w!("Обновить список"), REFRESH, [24, 384, 141, 28])?;
-        layout.button(w!("Выбрать .exe…"), BROWSE, [175, 384, 151, 28])?;
+        let add = layout.button(w!("Add"), ADD, [340, 348, 118, 30])?;
+        layout.button(w!("Refresh list"), REFRESH, [24, 384, 141, 28])?;
+        layout.button(w!("Choose .exe…"), BROWSE, [175, 384, 151, 28])?;
 
         let status = layout.control(w!("STATIC"), w!(""), STATUS, 0, [24, 430, 302, 38])?;
         layout.control(
             w!("BUTTON"),
-            w!("Сохранить"),
+            w!("Save"),
             SAVE,
             WS_TABSTOP | BS_DEFPUSHBUTTON as u32,
             [340, 428, 118, 31],
@@ -469,17 +469,15 @@ impl View {
         view.refresh_running();
         view.refresh_autostart_status();
         let status = if autostart_registered.is_some() {
-            "Плавная прокрутка включена."
+            "Smooth scrolling is on."
         } else {
-            "Не удалось прочитать настройку автозапуска."
+            "Could not read the startup setting."
         };
         view.start_engine(status);
         if let Some(error) = load_error {
             show_error(
                 window,
-                &format!(
-                    "Не удалось прочитать настройки. Использованы значения по умолчанию.\n\n{error}"
-                ),
+                &format!("Could not load settings. Using defaults.\n\n{error}"),
             );
         }
         Ok(view)
@@ -501,16 +499,16 @@ impl View {
                         let selected =
                             (!self.excluded.is_empty()).then(|| index.min(self.excluded.len() - 1));
                         self.refresh_excluded(selected);
-                        self.set_status("Есть несохранённые изменения.");
+                        self.set_status("Unsaved changes.");
                     }
                 } else {
-                    self.set_status("Выберите приложение для удаления.");
+                    self.set_status("Select an app to remove.");
                 }
             }
             REFRESH => {
                 self.refresh_running();
                 if self.running.is_empty() {
-                    self.set_status("Запустите приложение или выберите его .exe.");
+                    self.set_status("Open an app or choose its .exe file.");
                 }
             }
             BROWSE => match pick_executable(self.window) {
@@ -526,11 +524,11 @@ impl View {
 
     fn add_exclusion(&mut self, name: String) {
         if !insert_exclusion(&mut self.excluded, name.clone()) {
-            self.set_status("Это приложение уже в списке.");
+            self.set_status("This app is already in the list.");
             return;
         }
         self.refresh_excluded(self.excluded.binary_search(&name).ok());
-        self.set_status("Есть несохранённые изменения.");
+        self.set_status("Unsaved changes.");
     }
 
     fn refresh_running(&mut self) {
@@ -559,12 +557,12 @@ impl View {
 
     fn save(&mut self) {
         let Some(step_mm) = Settings::step_mm(&edit_value(self.step)) else {
-            self.set_status("Укажите ход от 3 до 20 мм.");
+            self.set_status("Enter a distance from 3 to 20 mm.");
             unsafe { SetFocus(self.step) };
             return;
         };
         let Some(glide_ms) = Settings::glide_ms(&edit_value(self.glide)) else {
-            self.set_status("Укажите затухание от 80 до 500 мс.");
+            self.set_status("Enter a glide duration from 80 to 500 ms.");
             unsafe { SetFocus(self.glide) };
             return;
         };
@@ -575,35 +573,32 @@ impl View {
             excluded: self.excluded.clone(),
         };
         if let Err(error) = settings.save(&self.path) {
-            self.set_status("Настройки не сохранены.");
-            show_error(
-                self.window,
-                &format!("Не удалось сохранить настройки.\n\n{error}"),
-            );
+            self.set_status("Settings were not saved.");
+            show_error(self.window, &format!("Could not save settings.\n\n{error}"));
             return;
         }
         self.overrides.accept_edits(&self.saved, &settings);
         self.saved = settings;
         let saved = match self.save_autostart() {
-            Ok(()) => "Настройки сохранены.",
+            Ok(()) => "Settings saved.",
             Err(error) => {
                 show_error(
                     self.window,
-                    &format!("Не удалось изменить автозапуск.\n\n{error}"),
+                    &format!("Could not change automatic startup.\n\n{error}"),
                 );
-                "Прокрутка сохранена. Автозапуск не изменён."
+                "Scroll settings saved. Startup update failed."
             }
         };
         self.refresh_autostart_status();
         if let Err(error) = self.request_engine_stop() {
-            self.set_status("Настройки сохранены. Не удалось остановить прокрутку.");
+            self.set_status("Settings saved. Could not stop the scroll engine.");
             show_error(self.window, &error.to_string());
             return;
         }
         if let Err(error) = self.join_engine() {
             show_error(
                 self.window,
-                &format!("Предыдущий обработчик прокрутки завершился с ошибкой.\n\n{error}"),
+                &format!("The previous scroll engine stopped with an error.\n\n{error}"),
             );
         }
         self.start_engine(saved);
@@ -624,9 +619,9 @@ impl View {
     fn refresh_autostart_status(&self) {
         let message = if self.autostart_registered == Some(true) {
             match autostart::blocked_by_windows() {
-                Some(true) => w!("Отключено в разделе «Автозагрузка» Windows."),
+                Some(true) => w!("Disabled in Windows startup settings."),
                 Some(false) => w!(""),
-                None => w!("Проверьте состояние в разделе «Автозагрузка» Windows."),
+                None => w!("Check the app in Windows startup settings."),
             }
         } else {
             w!("")
@@ -641,10 +636,10 @@ impl View {
                 self.set_status(success);
             }
             Err(error) => {
-                self.set_status("Плавная прокрутка выключена.");
+                self.set_status("Smooth scrolling is off.");
                 show_error(
                     self.window,
-                    &format!("Не удалось запустить плавную прокрутку.\n\n{error}"),
+                    &format!("Could not start smooth scrolling.\n\n{error}"),
                 );
             }
         }
@@ -665,7 +660,7 @@ impl View {
 
     fn check_engine(&mut self) {
         if self.engine.as_ref().is_some_and(Engine::is_finished) {
-            self.set_status("Плавная прокрутка остановлена.");
+            self.set_status("Smooth scrolling stopped.");
             if let Err(error) = self.join_engine() {
                 show_error(self.window, &error.to_string());
             }
@@ -698,10 +693,10 @@ fn pick_executable(window: HWND) -> io::Result<Option<String>> {
     let mut dialog = OPENFILENAMEW {
         lStructSize: size_of::<OPENFILENAMEW>() as u32,
         hwndOwner: window,
-        lpstrFilter: w!("Программы (*.exe)\0*.exe\0"),
+        lpstrFilter: w!("Applications (*.exe)\0*.exe\0"),
         lpstrFile: path.as_mut_ptr(),
         nMaxFile: path.len() as u32,
-        lpstrTitle: w!("Выбрать приложение для исключения"),
+        lpstrTitle: w!("Choose an app to exclude"),
         Flags: OFN_EXPLORER | OFN_FILEMUSTEXIST | OFN_PATHMUSTEXIST | OFN_NOCHANGEDIR,
         ..Default::default()
     };
@@ -711,7 +706,7 @@ fn pick_executable(window: HWND) -> io::Result<Option<String>> {
             Ok(None)
         } else {
             Err(io::Error::other(format!(
-                "Не удалось открыть выбор файла ({error:#x})."
+                "Could not open the file picker ({error:#x})."
             )))
         };
     }
@@ -720,7 +715,7 @@ fn pick_executable(window: HWND) -> io::Result<Option<String>> {
     );
     executable_name(&path)
         .map(Some)
-        .ok_or_else(|| io::Error::other("Выберите исполняемый файл .exe."))
+        .ok_or_else(|| io::Error::other("Choose an .exe file."))
 }
 
 pub fn show_error(window: HWND, text: &str) {

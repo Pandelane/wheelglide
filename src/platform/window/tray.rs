@@ -104,7 +104,7 @@ impl Tray {
         };
         if !self.registered {
             return Err(io::Error::other(
-                "Не удалось добавить значок WheelGlide в область уведомлений.",
+                "Could not add the WheelGlide icon to the system tray.",
             ));
         }
         self.icon.Anonymous.uVersion = NOTIFYICON_VERSION_4;
@@ -145,8 +145,8 @@ pub fn show_menu(window: HWND) -> io::Result<()> {
     if menu.is_null() {
         return Err(last_error("CreatePopupMenu"));
     }
-    if unsafe { AppendMenuW(menu, MF_STRING, OPEN as usize, w!("Настройки")) } == 0
-        || unsafe { AppendMenuW(menu, MF_STRING, EXIT as usize, w!("Выход")) } == 0
+    if unsafe { AppendMenuW(menu, MF_STRING, OPEN as usize, w!("Settings")) } == 0
+        || unsafe { AppendMenuW(menu, MF_STRING, EXIT as usize, w!("Exit")) } == 0
     {
         let error = last_error("AppendMenuW");
         unsafe { DestroyMenu(menu) };
